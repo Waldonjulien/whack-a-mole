@@ -1,7 +1,27 @@
 .hole {
   background: url("/hole.png") no-repeat center/contain;
+  width: 100px;
+  height: 100px;
 }
 
 .mole {
   background-image: url("/mole.png");
+  background-size: contain;
+  width: 90px;
+  height: 100px;
+  margin-top: -110px;
+}
+
+.game-board {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+ul {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
