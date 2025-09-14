@@ -1,4 +1,5 @@
-const GameBoard = () => {
+function GameBoard() {
+  const { gameBoard } = useBoard();
   return (
     <>
       <section className="game-header">
@@ -23,6 +24,6 @@ const GameBoard = () => {
       </div>
     </>
   );
-};
+}
 
 export default GameBoard;
