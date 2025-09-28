@@ -1,28 +1,18 @@
-function GameBoard() {
-  const { gameBoard } = useBoard();
-  return (
-    <>
-      <section className="game-header">
-        <h1> Whack a Mole</h1>
-        <span>Score: </span>
-        <button>Reset Game</button>
-      </section>
+import { useGame } from "./GameContext.jsx";
 
-      <div className="game-board">
-        <ul>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="hole"></li>
-          <li className="mole"></li>
-        </ul>
-      </div>
-    </>
+function GameBoard() {
+  const { gameBoard, whackMole } = useGame();
+
+  return (
+    <ul className="game-board">
+      {gameBoard.map((hasMole, i) => (
+        <li
+          key={i}
+          className={hasMole ? "mole" : "hole"}
+          onClick={() => whackMole(i)}
+        ></li>
+      ))}
+    </ul>
   );
 }
 

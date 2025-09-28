@@ -1,12 +1,36 @@
-import { createContext } from "react";
+import { createContext, useState, useContext } from "react";
 
-export const GameContext = createContext();
+const GameContext = createContext();
 
-const GameProvider = ({ childern }) => {
-  const { restart, setRestart } = useState(false);
-  const { start, setStart } = useState(false);
-  const { score, setScore } = useState(0);
-  const { gameBoard, setGameBoard } = useState(makeField);
+export function GameProvider({ children }) {
+  const [restart, setRestart] = useState(false);
+  const [start, setStart] = useState(false);
+  const [score, setScore] = useState(0);
+
+  const numberOfHoles = 9;
+
+  function makeBoard() {
+    const newBoard = Array(numberOfHoles).fill(false);
+    let mole = Math.floor(Math.random() * numberOfHoles);
+    newBoard[mole] = true;
+    return newBoard;
+  }
+
+  const [gameBoard, setGameBoard] = useState(() => makeBoard());
+
+  const whackMole = (holeIndex) => {
+    if (gameBoard[holeIndex]) {
+      setScore(score + 1);
+      setGameBoard(makeBoard());
+    }
+  };
+
+  const reset = () => {
+    setScore(0);
+    setRestart(true);
+    setGameBoard(makeBoard());
+    setRestart(false);
+  };
 
   const value = {
     restart,
@@ -17,31 +41,18 @@ const GameProvider = ({ childern }) => {
     setStart,
     setScore,
     setGameBoard,
+    whackMole,
+    makeBoard,
+    reset,
   };
 
-  function makeField() {
-    const score = 0;
+  return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
+}
 
-    const randomHole = () => {
-      const holes = document.querySelectorAll(".hole");
-      holes.forEach((hole) => {
-        hole.classList.remove("mole");
-      });
-      let randomMoleHole = holes[Math.floor(Math.random() * holes.length)];
-      randomHole.classList.add("mole");
+export function useGame() {
+  const context = useContext(GameContext);
+  if (!context) throw Error("Game context must be used within GameProvider.");
+  return context;
+}
 
-      const whackMole = (mole) => {
-        randomHole.addEventListener("click", (mole) => {
-          setScore(score + 1);
-          randomHole.classList.remove("mole");
-        });
-      };
-      return randomMoleHole;
-    };
-  }
-
-  return <GameContext.Provider value={value}>{childern}</GameContext.Provider>;
-};
 export default GameProvider;
-
-// currently not using changes in state to trigger re-render after whacking the mole - needs fixing
